@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "soh-android",
+      "name": "Ship of Harkinian",
+      "category": "Port nativo",
+      "version": "latest",
+      "url": "https://github.com/"
+    }
+  ]
+}
