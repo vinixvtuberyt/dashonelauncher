@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
 
@@ -18,8 +20,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Setup Android SDK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
           echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
@@ -33,8 +33,11 @@ jobs:
           fi
           chmod +x gradlew
 
+      - name: List Gradle projects
+        run: ./gradlew projects --no-daemon
+
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
