@@ -36,8 +36,11 @@ jobs:
       - name: List Gradle projects
         run: ./gradlew projects --no-daemon
 
+      - name: Check app tasks
+        run: ./gradlew :app:tasks --all --no-daemon || true
+
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
